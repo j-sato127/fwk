@@ -5,6 +5,7 @@ export function getHomePage({ repository, clock }) {
   const profile = repository.band();
   const schedule = repository.liveSchedule();
   const catalog = repository.discography();
+  const videos = repository.videos ? repository.videos() : [repository.featuredVideo()];
   const video = repository.featuredVideo();
   const today = calendarDate(clock.today());
   const news = newsFeed({ schedule, catalog });
@@ -14,6 +15,7 @@ export function getHomePage({ repository, clock }) {
     schedule,
     catalog,
     video,
+    videos,
     news,
     pickup: pickupNews(news, today),
     today,

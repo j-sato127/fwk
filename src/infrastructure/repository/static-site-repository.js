@@ -21,6 +21,7 @@ const profile = band({
   channels: [
     socialChannel({ id: "x", label: "X", href: "https://x.com/karte_official" }),
     socialChannel({ id: "instagram", label: "INSTAGRAM", href: "https://www.instagram.com/karte_official/" }),
+    socialChannel({ id: "tiktok", label: "TIKTOK", href: "https://www.tiktok.com/@karteofficial" }),
     socialChannel({ id: "youtube", label: "YOUTUBE", href: "https://www.youtube.com/@finderwillkarte_official" }),
     socialChannel({ id: "eggs", label: "EGGS", href: "https://eggs.mu/artist/karte_official" }),
   ],
@@ -80,10 +81,57 @@ const schedule = liveSchedule(
   { reservation },
 );
 
+const LINKCLOUD_COSMOS = "https://linkcloud.mu/84ec1401";
+const LINKCLOUD_ARROW = "https://linkcloud.mu/34a19462";
+
+const videos = Object.freeze([
+  musicVideo({
+    slug: "cosmos",
+    title: "cosmos",
+    on: "2023-04-22",
+    youtubeId: "6O3J2_dpe9U",
+    poster: { src: "./images/cosmos.jpg", width: 1280, height: 720 },
+  }),
+  musicVideo({
+    slug: "hana-to-kasa",
+    title: "花と傘",
+    on: "2021-12-25",
+    youtubeId: "T32h-uxqZkg",
+    poster: { src: "./images/hana-to-kasa.jpg", width: 640, height: 360 },
+  }),
+]);
+
+const [cosmosVideo, hanaVideo] = videos;
+
 const catalog = discography([
-  release({ slug: "gift", title: "gift", on: "2021", kind: "SINGLE", listenUrl: eggs.href }),
-  release({ slug: "hana", title: "花と傘", on: "2022", kind: "SINGLE", listenUrl: eggs.href }),
-  release({ slug: "musica", title: "musica", on: "2022", kind: "SINGLE", listenUrl: eggs.href }),
+  release({
+    slug: "gift",
+    title: "gift",
+    on: "2021",
+    kind: "SINGLE",
+    artwork: { src: "./images/jacket-gift.jpg", width: 600, height: 600, alt: "FINDER WILL KARTE「gift」ジャケット写真" },
+    listenUrl: LINKCLOUD_COSMOS,
+    listenLabel: "LISTEN",
+  }),
+  release({
+    slug: "hana",
+    title: "花と傘",
+    on: "2022",
+    kind: "SINGLE",
+    artwork: { src: "./images/jacket-hana.jpg", width: 600, height: 600, alt: "FINDER WILL KARTE「花と傘」ジャケット写真" },
+    listenUrl: LINKCLOUD_COSMOS,
+    listenLabel: "LISTEN",
+    mvUrl: hanaVideo.watchUrl,
+  }),
+  release({
+    slug: "musica",
+    title: "musica",
+    on: "2022",
+    kind: "SINGLE",
+    artwork: { src: "./images/jacket-musica.jpg", width: 600, height: 600, alt: "FINDER WILL KARTE「musica」ジャケット写真" },
+    listenUrl: LINKCLOUD_COSMOS,
+    listenLabel: "LISTEN",
+  }),
   release({
     slug: "cosmos",
     title: "cosmos",
@@ -91,10 +139,29 @@ const catalog = discography([
     kind: "EP",
     edition: "1st",
     tracks: ["gift", "cosmos", "musica", "花と傘"],
-    listenUrl: eggs.href,
+    artwork: { src: "./images/jacket-cosmos.jpg", width: 600, height: 600, alt: "FINDER WILL KARTE 1st EP「cosmos」ジャケット写真" },
+    listenUrl: LINKCLOUD_COSMOS,
+    listenLabel: "LISTEN",
+    mvUrl: cosmosVideo.watchUrl,
   }),
-  release({ slug: "arrow", title: "arrow", on: "2024", kind: "SINGLE", listenUrl: eggs.href }),
-  release({ slug: "tokyo", title: "東京", on: "2025", kind: "SINGLE", listenUrl: eggs.href }),
+  release({
+    slug: "arrow",
+    title: "arrow",
+    on: "2024",
+    kind: "SINGLE",
+    artwork: { src: "./images/jacket-arrow.jpg", width: 600, height: 600, alt: "FINDER WILL KARTE 5th digital single「arrow」ジャケット写真" },
+    listenUrl: LINKCLOUD_ARROW,
+    listenLabel: "LISTEN",
+  }),
+  release({
+    slug: "tokyo",
+    title: "東京",
+    on: "2025",
+    kind: "SINGLE",
+    artwork: { src: "./images/jacket-tokyo.jpg", width: 600, height: 600, alt: "FINDER WILL KARTE「東京」ジャケット写真" },
+    listenUrl: "https://music.apple.com/jp/album/tokyo-single/6831479444",
+    listenLabel: "APPLE MUSIC",
+  }),
   release({
     slug: "still-film",
     title: "STILL FILM",
@@ -106,16 +173,10 @@ const catalog = discography([
   }),
 ]);
 
-const video = musicVideo({
-  title: "cosmos",
-  on: "2023-04-22",
-  youtubeId: "6O3J2_dpe9U",
-  poster: { src: "./images/cosmos.jpg", width: 1280, height: 720 },
-});
-
 export const staticSiteRepository = {
   band: () => profile,
   liveSchedule: () => schedule,
   discography: () => catalog,
-  featuredVideo: () => video,
+  featuredVideo: () => cosmosVideo,
+  videos: () => videos,
 };

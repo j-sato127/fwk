@@ -13,12 +13,6 @@ const NAV = [
 ];
 
 const ART = {
-  gift: "art-gift",
-  hana: "art-hana",
-  musica: "art-musica",
-  cosmos: "art-cosmos",
-  arrow: "art-arrow",
-  tokyo: "art-tokyo",
   "still-film": "art-still",
 };
 
@@ -191,7 +185,36 @@ function renderLive(page) {
 function renderFilm(page) {
   const upcoming = page.catalog.scheduled()[0];
   const [first, second] = upcoming.title.split(" ");
-  const video = page.video;
+  const videos = page.videos ?? [page.video];
+  const tabs = videos
+    .map((video, index) => {
+      const num = String(index + 1).padStart(2, "0");
+      return `<button class="movie-tab border-b pb-1 font-display text-[11px] tracking-[0.22em] transition-colors" type="button" data-movie-tab="${escapeHtml(video.slug)}" aria-pressed="${index === 0 ? "true" : "false"}">${num} <span class="font-mincho tracking-[0.08em]">${escapeHtml(video.title)}</span></button>`;
+    })
+    .join("\n");
+  const cards = videos
+    .map(
+      (video, index) => `<article class="w-[86vw] max-w-[780px] shrink-0" data-video-card="${escapeHtml(video.slug)}">
+            <div class="relative aspect-video overflow-hidden border border-white/15 bg-black" data-video-player>
+              <button class="group absolute inset-0" type="button" data-play-video data-embed="${escapeHtml(video.embedUrl)}" data-embed-title="${escapeHtml(video.embedTitle)}">
+                <img class="absolute inset-0 h-full w-full object-cover" src="${escapeHtml(video.poster.src)}" width="${video.poster.width}" height="${video.poster.height}" alt="" loading="${index === 0 ? "eager" : "lazy"}" draggable="false" />
+                <span class="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/20"></span>
+                <span class="relative mx-auto grid h-20 w-20 place-items-center rounded-full border border-paper/80 bg-ink/50 backdrop-blur-sm">
+                  <svg class="ml-1 h-7 w-7" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l12-6.5-12-6.5Z" fill="#f3ecdf" /></svg>
+                </span>
+                <span class="sr-only">「${escapeHtml(video.title)}」のミュージックビデオを再生</span>
+              </button>
+            </div>
+            <div class="mt-4 flex flex-wrap items-baseline justify-between gap-3 text-sm text-mute">
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <p class="font-mincho text-base text-paper">${escapeHtml(video.title)}</p>
+                <p>${escapeHtml(video.label)}</p>
+              </div>
+              ${external(video.watchUrl, "YOUTUBEで見る", "border-b border-white/30 pb-0.5 font-display text-[11px] tracking-[0.24em] hover:border-amber hover:text-amber")}
+            </div>
+          </article>`,
+    )
+    .join("\n");
 
   return `<section id="film" class="scroll-mt-20 border-t border-white/10 py-24 md:py-32">
         <div class="wrap">
@@ -209,26 +232,16 @@ function renderFilm(page) {
             </div>
           </div>
           <div class="pt-14" data-reveal>
-            <div class="mb-5 flex items-baseline justify-between gap-4">
-              <p class="font-display text-[11px] tracking-[0.32em] text-mute">MOVIE</p>
-              <p class="font-mincho text-sm">${escapeHtml(video.title)}</p>
-            </div>
-            <div id="cosmos-player" class="relative aspect-video overflow-hidden bg-black">
-              <button id="play-cosmos" class="group absolute inset-0" type="button" data-embed="${escapeHtml(video.embedUrl)}" data-embed-title="${escapeHtml(video.embedTitle)}">
-                <img class="absolute inset-0 h-full w-full object-cover" src="${escapeHtml(video.poster.src)}" width="${video.poster.width}" height="${video.poster.height}" alt="" />
-                <span class="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/25"></span>
-                <span class="relative mx-auto grid h-20 w-20 place-items-center rounded-full border border-paper/80 bg-ink/50 backdrop-blur-sm">
-                  <svg class="ml-1 h-7 w-7" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l12-6.5-12-6.5Z" fill="#f3ecdf" /></svg>
-                </span>
-                <span class="sr-only">「${escapeHtml(video.title)}」のミュージックビデオを再生</span>
-              </button>
-            </div>
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-mute">
-              <p>${escapeHtml(video.label)}</p>
-              ${external(video.watchUrl, "YOUTUBEで見る", "border-b border-white/30 pb-0.5 font-display text-[11px] tracking-[0.24em] hover:border-amber hover:text-amber")}
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p class="font-display text-[11px] tracking-[0.32em] text-mute">MOVIE</p>
+                <p class="mt-2 font-display text-[10px] tracking-[0.32em] text-mute">SCROLL / DRAG</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-6" role="group" aria-label="ミュージックビデオを選ぶ">${tabs}</div>
             </div>
           </div>
         </div>
+        <div id="movie-scroll" class="bleed-scroll mt-6" tabindex="0" aria-label="ミュージックビデオ一覧。横にスクロールできます。">${cards}</div>
       </section>`;
 }
 
@@ -238,11 +251,29 @@ function renderMusic(page) {
       const scheduled = item.isScheduled();
       const border = scheduled ? "border border-dashed border-amber/50" : "border border-white/15";
       const metaColor = scheduled ? "text-amber" : "text-mute";
+      const cover = item.artwork
+        ? `<div class="art bg-black"><img class="h-full w-full object-cover" src="${escapeHtml(item.artwork.src)}" width="${item.artwork.width}" height="${item.artwork.height}" alt="${escapeHtml(item.artwork.alt)}" loading="lazy" draggable="false" /></div>`
+        : `<div class="art ${ART[item.slug] ?? ""}"></div>`;
+      const listenLink = item.listenUrl
+        ? external(
+            item.listenUrl,
+            item.listenLabel,
+            "inline-block border-b border-amber/60 pb-0.5 font-display text-[11px] tracking-[0.22em] text-amber transition-colors hover:border-paper hover:text-paper",
+          )
+        : "";
+      const mvLink = item.mvUrl
+        ? external(
+            item.mvUrl,
+            "YOUTUBE MV",
+            "inline-block border-b border-paper/40 pb-0.5 font-display text-[11px] tracking-[0.22em] text-paper transition-colors hover:border-amber hover:text-amber",
+          )
+        : "";
+      const links = [listenLink, mvLink].filter(Boolean).join("\n");
       const extra = scheduled
         ? `<p class="mt-3 text-xs leading-relaxed text-mute">リリース予定</p>`
-        : `${item.trackList() ? `<p class="mt-3 text-xs leading-relaxed text-mute">${escapeHtml(item.trackList())}</p>` : ""}${external(item.listenUrl, "EGGS", "mt-6 inline-block font-display text-[11px] tracking-[0.22em] text-amber")}`;
+        : `${item.trackList() ? `<p class="mt-3 text-xs leading-relaxed text-mute">${escapeHtml(item.trackList())}</p>` : ""}${links ? `<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">${links}</div>` : ""}`;
       return `<article class="release-card w-[78vw] max-w-[280px] shrink-0 ${border} bg-ink">
-            <div class="art ${ART[item.slug]}"></div>
+            ${cover}
             <div class="p-5">
               <p class="font-display text-[11px] tracking-[0.28em] ${metaColor}">${escapeHtml(item.metaLabel())}</p>
               <h3 class="mt-4 font-mincho text-3xl">${escapeHtml(item.title)}</h3>
@@ -258,7 +289,7 @@ function renderMusic(page) {
             <h2 class="font-display text-[12px] font-medium tracking-[0.42em]">MUSIC</h2>
             <span class="font-display text-[11px] tracking-[0.28em] text-mute">04</span>
           </div>
-          <p class="max-w-xl text-sm leading-relaxed text-mute">配信シングルとEP。試聴はEggsから。</p>
+          <p class="max-w-xl text-sm leading-relaxed text-mute">配信シングルとEP。各配信ストアとMVはこちらから。</p>
           <p class="mt-3 font-display text-[10px] tracking-[0.32em] text-mute">SCROLL / DRAG</p>
         </div>
         <div id="music-scroll" class="bleed-scroll mt-8" tabindex="0" aria-label="リリース一覧。横にスクロールできます。">${cards}</div>

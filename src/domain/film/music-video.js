@@ -1,9 +1,10 @@
 import { calendarDate } from "../shared/calendar-date.js";
 
-export function musicVideo({ title, on, youtubeId, poster }) {
+export function musicVideo({ slug, title, on, youtubeId, poster }) {
   const publishedOn = calendarDate(on);
 
   return Object.freeze({
+    slug,
     title,
     publishedOn,
     youtubeId,

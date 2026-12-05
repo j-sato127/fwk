@@ -120,50 +120,110 @@ export function bindHomePage(document, today) {
     });
   });
 
-  const scroller = document.querySelector("#music-scroll");
-  let drag = null;
-  let suppressClick = false;
-  scroller.addEventListener("pointerdown", (event) => {
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-    drag = { id: event.pointerId, x: event.clientX, left: scroller.scrollLeft, moved: false };
-    scroller.setPointerCapture(event.pointerId);
-  });
-  scroller.addEventListener("pointermove", (event) => {
-    if (!drag || event.pointerId !== drag.id) return;
-    const dx = event.clientX - drag.x;
-    if (Math.abs(dx) > 6) {
-      drag.moved = true;
-      scroller.classList.add("is-dragging");
+  function enableDragScroll(scroller) {
+    if (!scroller) return;
+    let drag = null;
+    let suppressClick = false;
+    scroller.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      drag = { id: event.pointerId, x: event.clientX, left: scroller.scrollLeft, moved: false };
+    });
+    scroller.addEventListener("pointermove", (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 6) {
+        drag.moved = true;
+        scroller.setPointerCapture(event.pointerId);
+        scroller.classList.add("is-dragging");
+      }
+      if (drag.moved) scroller.scrollLeft = drag.left - dx;
+    });
+    function endDrag(event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      suppressClick = drag.moved;
+      if (scroller.hasPointerCapture(event.pointerId)) {
+        scroller.releasePointerCapture(event.pointerId);
+      }
+      scroller.classList.remove("is-dragging");
+      drag = null;
     }
-    if (drag.moved) scroller.scrollLeft = drag.left - dx;
-  });
-  function endDrag(event) {
-    if (!drag || event.pointerId !== drag.id) return;
-    suppressClick = drag.moved;
-    scroller.classList.remove("is-dragging");
-    drag = null;
+    scroller.addEventListener("pointerup", endDrag);
+    scroller.addEventListener("pointercancel", endDrag);
+    scroller.addEventListener(
+      "click",
+      (event) => {
+        if (!suppressClick) return;
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      },
+      true,
+    );
   }
-  scroller.addEventListener("pointerup", endDrag);
-  scroller.addEventListener("pointercancel", endDrag);
-  scroller.addEventListener(
-    "click",
-    (event) => {
-      if (!suppressClick) return;
-      event.preventDefault();
-      event.stopPropagation();
-      suppressClick = false;
-    },
-    true,
-  );
 
-  const play = document.querySelector("#play-cosmos");
-  play.addEventListener("click", () => {
-    const frame = document.createElement("iframe");
-    frame.src = play.dataset.embed;
-    frame.title = play.dataset.embedTitle;
-    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    frame.allowFullscreen = true;
-    frame.className = "absolute inset-0 h-full w-full";
-    document.querySelector("#cosmos-player").replaceChildren(frame);
+  const movieScroller = document.querySelector("#movie-scroll");
+  enableDragScroll(movieScroller);
+  enableDragScroll(document.querySelector("#music-scroll"));
+
+  const movieTabs = [...document.querySelectorAll("[data-movie-tab]")];
+  const movieCards = [...document.querySelectorAll("[data-video-card]")];
+  if (movieScroller && movieTabs.length && movieCards.length) {
+    function setActiveTab(slug) {
+      movieTabs.forEach((tab) => {
+        tab.setAttribute("aria-pressed", String(tab.dataset.movieTab === slug));
+      });
+    }
+
+    movieTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = movieCards.find((card) => card.dataset.videoCard === tab.dataset.movieTab);
+        if (!target) return;
+        const padLeft = parseFloat(getComputedStyle(movieScroller).paddingLeft) || 0;
+        movieScroller.scrollTo({ left: Math.max(0, target.offsetLeft - padLeft), behavior: "smooth" });
+        setActiveTab(tab.dataset.movieTab);
+      });
+    });
+
+    movieScroller.addEventListener(
+      "scroll",
+      () => {
+        const maxScroll = movieScroller.scrollWidth - movieScroller.clientWidth;
+        if (maxScroll > 0 && movieScroller.scrollLeft >= maxScroll - 2) {
+          setActiveTab(movieCards[movieCards.length - 1].dataset.videoCard);
+          return;
+        }
+        if (movieScroller.scrollLeft <= 2) {
+          setActiveTab(movieCards[0].dataset.videoCard);
+          return;
+        }
+        const center = movieScroller.scrollLeft + movieScroller.clientWidth / 2;
+        let closest = movieCards[0];
+        let minDist = Infinity;
+        movieCards.forEach((card) => {
+          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+          const dist = Math.abs(cardCenter - center);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = card;
+          }
+        });
+        if (closest) setActiveTab(closest.dataset.videoCard);
+      },
+      { passive: true },
+    );
+  }
+
+  document.querySelectorAll("[data-play-video]").forEach((play) => {
+    play.addEventListener("click", () => {
+      const player = play.closest("[data-video-player]");
+      if (!player) return;
+      const frame = document.createElement("iframe");
+      frame.src = play.dataset.embed;
+      frame.title = play.dataset.embedTitle;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.className = "absolute inset-0 h-full w-full";
+      player.replaceChildren(frame);
+    });
   });
 }
