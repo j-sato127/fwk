@@ -40,7 +40,7 @@ body::after {
   pointer-events: none;
   opacity: 0.11;
   mix-blend-mode: overlay;
-  background-image: url("../images/grain.png");
+  background-image: url("../../../images/grain.png");
   background-size: 180px 180px;
 }
 
@@ -359,7 +359,7 @@ body::after {
 .art-still {
   background:
     linear-gradient(180deg, rgb(8 7 6 / 0.15), rgb(8 7 6 / 0.55)),
-    url("../images/portrait.jpg") center 20% / cover;
+    url("../../../images/portrait.jpg") center 20% / cover;
 }
 
 .sprocket {

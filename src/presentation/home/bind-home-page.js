@@ -1,0 +1,146 @@
+import { calendarDate, daysBetween } from "../../domain/shared/calendar-date.js";
+import { countdownText } from "./countdown-text.js";
+
+export function bindHomePage(document, today) {
+  const header = document.querySelector("#site-header");
+  const progress = document.querySelector("#progress");
+  const menu = document.querySelector("#menu");
+  const menuBtn = document.querySelector("#menu-btn");
+
+  function setMenu(open) {
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(() => menu.classList.add("is-open"));
+    } else {
+      menu.classList.remove("is-open");
+    }
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "CLOSE" : "MENU";
+    document.body.classList.toggle("overflow-hidden", open);
+    header.classList.toggle("is-solid", open || window.scrollY > 8);
+  }
+
+  menu.addEventListener("transitionend", (event) => {
+    if (event.propertyName !== "transform") return;
+    if (!menu.classList.contains("is-open")) menu.hidden = true;
+  });
+
+  menuBtn.addEventListener("click", () => {
+    setMenu(!menu.classList.contains("is-open"));
+  });
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenu(false));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
+  });
+
+  const navLinks = [...document.querySelectorAll("[data-nav]")];
+  const sections = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  const spy = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      navLinks.forEach((link) => {
+        const current = link.getAttribute("href") === `#${visible.target.id}`;
+        if (current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    },
+    { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] },
+  );
+  sections.forEach((section) => spy.observe(section));
+
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? window.scrollY / max : 0;
+    progress.style.transform = `scaleX(${ratio})`;
+    if (!menu.classList.contains("is-open")) {
+      header.classList.toggle("is-solid", window.scrollY > 8);
+    }
+  }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        reveal.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.16 },
+  );
+  document.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
+
+  const todayDate = calendarDate(today);
+  let next = null;
+  document.querySelectorAll("[data-show]").forEach((row) => {
+    const days = daysBetween(todayDate, calendarDate(row.dataset.show));
+    if (days < 0) row.classList.add("is-past");
+    if (days >= 0 && (!next || days < next.days)) next = { row, days };
+  });
+  if (next) {
+    next.row.dataset.next = "true";
+    const countdown = document.querySelector("#countdown");
+    if (countdown) countdown.textContent = countdownText(next.days);
+  }
+
+  document.querySelectorAll(".live-row").forEach((row) => {
+    row.addEventListener("pointermove", (event) => {
+      const rect = row.getBoundingClientRect();
+      row.style.setProperty("--x", `${event.clientX - rect.left}px`);
+      row.style.setProperty("--y", `${event.clientY - rect.top}px`);
+    });
+  });
+
+  const scroller = document.querySelector("#music-scroll");
+  let drag = null;
+  let suppressClick = false;
+  scroller.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, left: scroller.scrollLeft, moved: false };
+    scroller.setPointerCapture(event.pointerId);
+  });
+  scroller.addEventListener("pointermove", (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    if (Math.abs(dx) > 6) {
+      drag.moved = true;
+      scroller.classList.add("is-dragging");
+    }
+    if (drag.moved) scroller.scrollLeft = drag.left - dx;
+  });
+  function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    suppressClick = drag.moved;
+    scroller.classList.remove("is-dragging");
+    drag = null;
+  }
+  scroller.addEventListener("pointerup", endDrag);
+  scroller.addEventListener("pointercancel", endDrag);
+  scroller.addEventListener(
+    "click",
+    (event) => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    },
+    true,
+  );
+
+  const play = document.querySelector("#play-cosmos");
+  play.addEventListener("click", () => {
+    const frame = document.createElement("iframe");
+    frame.src = play.dataset.embed;
+    frame.title = play.dataset.embedTitle;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.className = "absolute inset-0 h-full w-full";
+    document.querySelector("#cosmos-player").replaceChildren(frame);
+  });
+}
