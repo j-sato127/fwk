@@ -6,7 +6,7 @@ const ECG_PATH = "M0 36H92l12 0 8-8 10 16 12-38 14 52 12-28 12 6H280";
 const NAV = [
   ["#news", "NEWS", "News"],
   ["#live", "LIVE", "Live"],
-  ["#film", "FILM", "Film"],
+  ["#release", "RELEASE", "Release"],
   ["#music", "MUSIC", "Music"],
   ["#band", "BAND", "Band"],
   ["#contact", "CONTACT", "Contact"],
@@ -52,7 +52,7 @@ function renderHeader(profile) {
           </svg>
           <span class="whitespace-nowrap font-brand text-[11px] font-semibold uppercase tracking-[0.16em] [word-spacing:0.18em] md:text-[13px] md:tracking-[0.24em]">${escapeHtml(profile.name)}</span>
         </a>
-        <nav class="hidden items-center gap-6 md:flex lg:gap-8" aria-label="メイン">${links}</nav>
+        <nav class="hidden items-center gap-5 md:flex lg:gap-8" aria-label="メイン">${links}</nav>
         <button id="menu-btn" class="shrink-0 font-display text-[11px] tracking-[0.28em] md:hidden" type="button" aria-expanded="false" aria-controls="menu">MENU</button>
       </div>
     </header>`;
@@ -182,14 +182,14 @@ function renderLive(page) {
       </section>`;
 }
 
-function renderFilm(page) {
+function renderRelease(page) {
   const upcoming = page.catalog.scheduled()[0];
   const [first, second] = upcoming.title.split(" ");
   const videos = page.videos ?? [page.video];
   const tabs = videos
     .map((video, index) => {
       const num = String(index + 1).padStart(2, "0");
-      return `<button class="movie-tab border-b pb-1 font-display text-[11px] tracking-[0.22em] transition-colors" type="button" data-movie-tab="${escapeHtml(video.slug)}" aria-pressed="${index === 0 ? "true" : "false"}">${num} <span class="font-mincho tracking-[0.08em]">${escapeHtml(video.title)}</span></button>`;
+      return `<button class="scroll-tab border-b pb-1 font-display text-[11px] tracking-[0.22em] transition-colors" type="button" data-movie-tab="${escapeHtml(video.slug)}" aria-pressed="${index === 0 ? "true" : "false"}">${num} <span class="font-mincho tracking-[0.08em]">${escapeHtml(video.title)}</span></button>`;
     })
     .join("\n");
   const cards = videos
@@ -216,10 +216,10 @@ function renderFilm(page) {
     )
     .join("\n");
 
-  return `<section id="film" class="scroll-mt-20 border-t border-white/10 py-24 md:py-32">
+  return `<section id="release" class="scroll-mt-20 border-t border-white/10 py-24 md:py-32">
         <div class="wrap">
           <div class="mb-8 flex items-end justify-between" data-reveal>
-            <h2 class="font-display text-[12px] font-medium tracking-[0.42em]">FILM</h2>
+            <h2 class="font-display text-[12px] font-medium tracking-[0.42em]">RELEASE</h2>
             <span class="font-display text-[11px] tracking-[0.28em] text-mute">03</span>
           </div>
           <div class="sprocket" data-reveal aria-hidden="true"></div>
@@ -246,6 +246,12 @@ function renderFilm(page) {
 }
 
 function renderMusic(page) {
+  const tabs = page.catalog.releases
+    .map((item, index) => {
+      const num = String(index + 1).padStart(2, "0");
+      return `<button class="scroll-tab border-b pb-1 font-display text-[11px] tracking-[0.2em] transition-colors" type="button" data-music-tab="${escapeHtml(item.slug)}" aria-pressed="${index === 0 ? "true" : "false"}">${num} <span class="font-mincho tracking-[0.06em]">${escapeHtml(item.title)}</span></button>`;
+    })
+    .join("\n");
   const cards = page.catalog.releases
     .map((item) => {
       const scheduled = item.isScheduled();
@@ -272,7 +278,7 @@ function renderMusic(page) {
       const extra = scheduled
         ? `<p class="mt-3 text-xs leading-relaxed text-mute">リリース予定</p>`
         : `${item.trackList() ? `<p class="mt-3 text-xs leading-relaxed text-mute">${escapeHtml(item.trackList())}</p>` : ""}${links ? `<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">${links}</div>` : ""}`;
-      return `<article class="release-card w-[78vw] max-w-[280px] shrink-0 ${border} bg-ink">
+      return `<article class="release-card w-[78vw] max-w-[280px] shrink-0 ${border} bg-ink" data-release-card="${escapeHtml(item.slug)}">
             ${cover}
             <div class="p-5">
               <p class="font-display text-[11px] tracking-[0.28em] ${metaColor}">${escapeHtml(item.metaLabel())}</p>
@@ -290,9 +296,10 @@ function renderMusic(page) {
             <span class="font-display text-[11px] tracking-[0.28em] text-mute">04</span>
           </div>
           <p class="max-w-xl text-sm leading-relaxed text-mute">配信シングルとEP。各配信ストアとMVはこちらから。</p>
-          <p class="mt-3 font-display text-[10px] tracking-[0.32em] text-mute">SCROLL / DRAG</p>
+          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3" role="group" aria-label="リリースを選ぶ">${tabs}</div>
+          <p class="mt-4 font-display text-[10px] tracking-[0.32em] text-mute">SCROLL / DRAG</p>
         </div>
-        <div id="music-scroll" class="bleed-scroll mt-8" tabindex="0" aria-label="リリース一覧。横にスクロールできます。">${cards}</div>
+        <div id="music-scroll" class="bleed-scroll mt-6" tabindex="0" aria-label="リリース一覧。横にスクロールできます。">${cards}</div>
       </section>`;
 }
 
@@ -394,7 +401,7 @@ export function renderHomePage(page) {
       ${renderPickup(page.pickup)}
       ${renderNews(page.news)}
       ${renderLive(page)}
-      ${renderFilm(page)}
+      ${renderRelease(page)}
       ${renderMusic(page)}
       ${renderBand(page.profile)}
       ${renderContact(page)}
