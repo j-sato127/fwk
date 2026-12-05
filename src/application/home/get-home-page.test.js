@@ -28,6 +28,33 @@ describe("トップページ", () => {
     assert.equal(page.news[2].title, "2nd EP『STILL FILM』リリース予定");
   });
 
+  it("ピックアップはその日以降でいちばん近いお知らせを選ぶ", () => {
+    assert.equal(page.pickup.date.value, "2026-12-21");
+    assert.equal(page.pickup.category, "LIVE");
+    assert.equal(page.pickup.href, "#live");
+
+    const afterEggman = getHomePage({
+      repository: staticSiteRepository,
+      clock: { today: () => "2026-12-22", year: () => "2026" },
+    });
+    assert.equal(afterEggman.pickup.date.value, "2026-12-29");
+    assert.equal(afterEggman.pickup.category, "LIVE");
+
+    const afterLives = getHomePage({
+      repository: staticSiteRepository,
+      clock: { today: () => "2027-01-01", year: () => "2027" },
+    });
+    assert.equal(afterLives.pickup.date.value, "2027-03");
+    assert.equal(afterLives.pickup.category, "RELEASE");
+    assert.equal(afterLives.pickup.href, "#film");
+
+    const afterAll = getHomePage({
+      repository: staticSiteRepository,
+      clock: { today: () => "2027-05-01", year: () => "2027" },
+    });
+    assert.equal(afterAll.pickup.date.value, "2027-03");
+  });
+
   it("eggmanの翌日からはDeepaが次のライブになる", () => {
     const later = getHomePage({
       repository: staticSiteRepository,

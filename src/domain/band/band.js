@@ -47,8 +47,5 @@ export function band({
       }
       return found;
     },
-    ticker(titles) {
-      return [theme, name, ...titles].join(" — ") + " —";
-    },
   });
 }

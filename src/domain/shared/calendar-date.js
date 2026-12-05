@@ -60,3 +60,11 @@ export function daysBetween(from, to) {
   const end = Date.parse(`${to.value}T00:00:00Z`);
   return Math.round((end - start) / 86_400_000);
 }
+
+export function isBefore(date, reference) {
+  if (date.year !== reference.year) return date.year < reference.year;
+  if (date.month === null || reference.month === null) return false;
+  if (date.month !== reference.month) return date.month < reference.month;
+  if (date.day === null || reference.day === null) return false;
+  return date.day < reference.day;
+}

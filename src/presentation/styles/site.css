@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
   --font-display: "Jost", "Avenir Next", "Segoe UI", sans-serif;
+  --font-brand: "STIX Two Text", "Times New Roman", "Times", serif;
   --font-mincho: "Shippori Mincho", "Yu Mincho", "Iowan Old Style", serif;
   --color-ink: #080706;
   --color-paper: #f3ecdf;
@@ -225,22 +226,6 @@ body::after {
   to {
     transform: scale(1);
   }
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker 42s linear infinite;
-}
-
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
 }
 
 [data-reveal] {

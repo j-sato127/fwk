@@ -1,3 +1,5 @@
+import { isBefore } from "../shared/calendar-date.js";
+
 export function newsFeed({ schedule, catalog }) {
   const lives = schedule.shows.map((show) => ({
     date: show.date,
@@ -17,4 +19,8 @@ export function newsFeed({ schedule, catalog }) {
       .sort((a, b) => a.date.value.localeCompare(b.date.value))
       .map((item) => Object.freeze(item)),
   );
+}
+
+export function pickupNews(items, today) {
+  return items.find((item) => !isBefore(item.date, today)) ?? items[items.length - 1] ?? null;
 }

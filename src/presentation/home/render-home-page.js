@@ -38,27 +38,27 @@ function renderLoader(profile) {
         <svg class="loader-ecg h-10 w-56" viewBox="0 0 280 64" aria-hidden="true">
           <path d="${ECG_PATH}" />
         </svg>
-        <p class="loader-name font-display text-[clamp(0.78rem,3.1vw,1.2rem)] font-light uppercase tracking-[0.28em] text-paper">${escapeHtml(profile.name)}</p>
+        <p class="loader-name font-brand text-[clamp(0.85rem,3.1vw,1.25rem)] font-semibold uppercase tracking-[0.26em] [word-spacing:0.24em] text-paper">${escapeHtml(profile.name)}</p>
       </div>
     </div>`;
 }
 
-function renderHeader() {
+function renderHeader(profile) {
   const links = NAV.map(
     ([href, label]) =>
       `<a class="nav-link font-display text-[11px] tracking-[0.28em]" data-nav href="${href}">${label}</a>`,
   ).join("\n");
 
   return `<header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent">
-      <div class="flex h-16 items-center justify-between px-5 md:px-10">
-        <a href="#top" class="flex items-center gap-3 text-paper">
-          <svg class="h-4 w-12" viewBox="0 0 280 64" aria-hidden="true">
+      <div class="flex h-16 items-center justify-between gap-4 px-5 md:px-10">
+        <a href="#top" class="flex min-w-0 items-center gap-2.5 text-paper md:gap-3">
+          <svg class="h-4 w-9 shrink-0 md:w-12" viewBox="0 0 280 64" aria-hidden="true">
             <path d="${ECG_PATH}" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span class="font-display text-[11px] font-medium tracking-[0.32em]">FWK</span>
+          <span class="whitespace-nowrap font-brand text-[11px] font-semibold uppercase tracking-[0.16em] [word-spacing:0.18em] md:text-[13px] md:tracking-[0.24em]">${escapeHtml(profile.name)}</span>
         </a>
         <nav class="hidden items-center gap-8 md:flex" aria-label="メイン">${links}</nav>
-        <button id="menu-btn" class="font-display text-[11px] tracking-[0.28em] md:hidden" type="button" aria-expanded="false" aria-controls="menu">MENU</button>
+        <button id="menu-btn" class="shrink-0 font-display text-[11px] tracking-[0.28em] md:hidden" type="button" aria-expanded="false" aria-controls="menu">MENU</button>
       </div>
     </header>`;
 }
@@ -83,16 +83,31 @@ function renderHero(profile) {
         </div>
         <div class="flex flex-1 flex-col items-center justify-center px-5 py-14 text-center md:py-10">
           <svg class="hero-ecg mb-6 h-8 w-44 md:w-56" viewBox="0 0 280 64" aria-hidden="true"><path d="${ECG_PATH}" /></svg>
-          <h1 class="max-w-full font-display text-[clamp(1.35rem,6.5vw,4.6rem)] font-light uppercase leading-none tracking-[0.06em] text-paper md:tracking-[0.26em] md:pl-[0.26em]">${escapeHtml(profile.name)}</h1>
+          <h1 class="max-w-full font-brand text-[clamp(1.1rem,4.3vw,3.35rem)] font-semibold uppercase leading-none tracking-[0.16em] [word-spacing:0.24em] text-paper md:tracking-[0.28em] md:pl-[0.28em]">${escapeHtml(profile.name)}</h1>
           <p class="mt-5 font-mincho text-base tracking-[0.16em] text-paper md:mt-6 md:text-2xl">${escapeHtml(profile.theme)}</p>
           <p class="mt-4 font-display text-[10px] tracking-[0.22em] text-mute md:text-[11px] md:tracking-[0.36em]">${escapeHtml(profile.originLabel)} · ${escapeHtml(profile.genreLabel)}</p>
         </div>
       </section>`;
 }
 
-function renderTicker(text) {
-  const line = `<p class="px-6 font-mincho text-sm tracking-[0.28em] text-mute">${escapeHtml(text)}</p>`;
-  return `<div class="ticker overflow-hidden border-y border-white/10 py-4" aria-hidden="true"><div class="ticker-track">${line}${line}</div></div>`;
+function renderPickup(item) {
+  if (!item) return "";
+  return `<section aria-label="ピックアップお知らせ" class="border-y border-white/10 bg-white/[0.025]">
+        <div class="wrap">
+          <a id="news-pickup" class="group flex flex-col gap-2 py-5 transition-colors hover:text-amber md:flex-row md:items-center md:gap-6" href="${escapeHtml(item.href)}">
+            <span class="inline-flex w-fit shrink-0 items-center gap-2 font-display text-[10px] font-medium tracking-[0.34em] text-amber">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true"></span>PICK UP
+            </span>
+            <span class="flex shrink-0 items-center gap-3 font-display text-xs tracking-[0.2em] text-mute">
+              <time data-pickup-date datetime="${escapeHtml(item.date.value)}">${escapeHtml(item.date.label)}</time>
+              <span aria-hidden="true">/</span>
+              <span data-pickup-category class="text-paper/85">${escapeHtml(item.category)}</span>
+            </span>
+            <span data-pickup-title class="font-mincho text-[15px] leading-relaxed text-paper transition-colors [word-break:auto-phrase] group-hover:text-amber md:flex-1 md:text-lg">${escapeHtml(item.title)}</span>
+            <span class="hidden shrink-0 items-center gap-2 font-display text-[11px] tracking-[0.24em] text-mute transition-colors group-hover:text-amber md:inline-flex">MORE <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>`;
 }
 
 function renderNews(items) {
@@ -100,10 +115,10 @@ function renderNews(items) {
     .map((item, index) => {
       const delay = index === 0 ? "" : ` style="transition-delay: ${index * 80}ms"`;
       return `<li data-reveal${delay}>
-              <a class="group grid gap-2 border-b border-white/15 py-6 transition-colors hover:text-amber md:grid-cols-[8.5rem_5.5rem_1fr_auto] md:items-center md:gap-6" href="${item.href}">
+              <a class="group grid gap-2 border-b border-white/15 py-6 transition-colors hover:text-amber md:grid-cols-[8.5rem_5.5rem_1fr_auto] md:items-center md:gap-6" data-news-item href="${item.href}">
                 <time class="font-display text-sm tracking-[0.14em] text-mute" datetime="${escapeHtml(item.date.value)}">${escapeHtml(item.date.label)}</time>
-                <span class="font-display text-[11px] tracking-[0.28em]">${escapeHtml(item.category)}</span>
-                <span class="font-mincho text-lg leading-snug md:text-xl">${escapeHtml(item.title)}</span>
+                <span class="font-display text-[11px] tracking-[0.28em]" data-news-category>${escapeHtml(item.category)}</span>
+                <span class="font-mincho text-lg leading-snug md:text-xl" data-news-title>${escapeHtml(item.title)}</span>
                 <span class="hidden font-display text-sm transition-transform group-hover:translate-x-1 md:inline" aria-hidden="true">→</span>
               </a>
             </li>`;
@@ -279,7 +294,7 @@ function renderFooter(page) {
   return `<footer class="border-t border-white/10 px-5 py-16 md:px-10">
       <div class="mx-auto flex w-full max-w-[1120px] flex-col gap-10">
         <div>
-          <p class="font-display text-[12px] tracking-[0.42em]">${escapeHtml(page.profile.name)}</p>
+          <p class="font-brand text-[14px] font-semibold uppercase tracking-[0.28em] [word-spacing:0.2em]">${escapeHtml(page.profile.name)}</p>
           <p class="mt-3 font-mincho text-sm tracking-[0.18em] text-mute">${escapeHtml(page.profile.theme)}</p>
         </div>
         <nav class="flex flex-wrap gap-x-8 gap-y-3" aria-label="公式リンク">${links}</nav>
@@ -292,11 +307,11 @@ export function renderHomePage(page) {
   return `<a class="skip font-gothic text-sm" href="#news">本文へスキップ</a>
     <div id="progress" aria-hidden="true"></div>
     ${renderLoader(page.profile)}
-    ${renderHeader()}
+    ${renderHeader(page.profile)}
     ${renderMenu()}
     <main id="top">
       ${renderHero(page.profile)}
-      ${renderTicker(page.profile.ticker(page.catalog.titles()))}
+      ${renderPickup(page.pickup)}
       ${renderNews(page.news)}
       ${renderLive(page)}
       ${renderFilm(page)}
