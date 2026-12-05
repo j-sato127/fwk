@@ -23,6 +23,11 @@ function homePagePlugin() {
   };
 }
 
+// Project site: https://j-sato127.github.io/fwk/
+// Set only for the Pages build so local dev and preview stay at /.
+const base = process.env.GITHUB_PAGES === "true" ? "/fwk/" : "/";
+
 export default defineConfig({
+  base,
   plugins: [tailwindcss(), homePagePlugin()],
 });
