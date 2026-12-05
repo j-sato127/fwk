@@ -16,6 +16,14 @@ npm run build
 npm run preview
 ```
 
+## 公開
+
+`main` への push で GitHub Pages にデプロイされます。
+
+https://j-sato127.github.io/fwk/
+
+初回はリポジトリの Settings → Pages で Source を GitHub Actions にしてください。GitHub Free では、公開ページを出すためにリポジトリを public にする必要があります。
+
 ## 構成
 
 ドメインの事実と、画面の描き方を分けています。
