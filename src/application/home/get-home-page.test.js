@@ -16,6 +16,13 @@ describe("トップページ", () => {
     assert.equal(page.nextShow.weekdayJa, "月");
   });
 
+  it("取り置きのお問い合わせフォームリンクを持つ", () => {
+    assert.deepEqual(page.schedule.reservation, {
+      href: "https://x.gd/twdo9",
+      label: "お取り置きはこちら",
+    });
+  });
+
   it("お知らせは日付順", () => {
     assert.deepEqual(
       page.news.map((item) => [item.date.value, item.category]),

@@ -138,6 +138,7 @@ function renderNews(items) {
 
 function renderLive(page) {
   const days = page.nextShow ? page.nextShow.daysFrom(page.today) : null;
+  const reservation = page.schedule.reservation;
   const rows = page.schedule.shows
     .map((show, index) => {
       const last = index === page.schedule.shows.length - 1;
@@ -145,6 +146,13 @@ function renderLive(page) {
       const title = show.titleLines.map((line) => escapeHtml(line)).join("<br />");
       const facts = show.facts.length
         ? `<p class="mt-3 text-sm leading-relaxed text-mute">${show.facts.map((line) => escapeHtml(line)).join("<br />")}</p>`
+        : "";
+      const reserveLink = reservation
+        ? external(
+            reservation.href,
+            reservation.label,
+            "inline-flex items-center gap-2 border-b border-amber/70 pb-1 text-sm tracking-[0.14em] text-amber transition-colors hover:border-paper hover:text-paper",
+          )
         : "";
       return `<article class="live-row border-t ${last ? "border-b" : ""} border-white/15 py-10 md:py-14" data-show="${escapeHtml(show.date.value)}" data-reveal>
             <div class="grid items-end gap-6 md:grid-cols-12">
@@ -158,7 +166,10 @@ function renderLive(page) {
                 <p class="mt-4 font-gothic text-base text-paper">${escapeHtml(show.venue)}</p>
                 ${facts}
                 <p class="mt-3 max-w-xl text-sm leading-relaxed text-mute">${escapeHtml(show.note)}</p>
-                ${external(show.link.href, show.link.label, "mt-6 inline-flex items-center gap-3 border-b border-paper/40 pb-1 font-display text-[11px] tracking-[0.28em] hover:border-amber hover:text-amber")}
+                <div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+                  ${reserveLink}
+                  ${external(show.link.href, show.link.label, "inline-flex items-center gap-3 border-b border-paper/40 pb-1 font-display text-[11px] tracking-[0.28em] hover:border-amber hover:text-amber")}
+                </div>
               </div>
             </div>
           </article>`;
@@ -287,9 +298,17 @@ function renderBand(profile) {
 }
 
 function renderFooter(page) {
+  const reservation = page.schedule.reservation;
   const links = page.profile.channels
     .map((channel) => external(channel.href, channel.label, "font-display text-[12px] tracking-[0.24em] hover:text-amber"))
     .join("\n");
+  const reserveLink = reservation
+    ? external(
+        reservation.href,
+        reservation.label,
+        "border-b border-amber/60 pb-0.5 text-xs tracking-[0.14em] text-amber transition-colors hover:border-paper hover:text-paper",
+      )
+    : "";
 
   return `<footer class="border-t border-white/10 px-5 py-16 md:px-10">
       <div class="mx-auto flex w-full max-w-[1120px] flex-col gap-10">
@@ -297,7 +316,7 @@ function renderFooter(page) {
           <p class="font-brand text-[14px] font-semibold uppercase tracking-[0.28em] [word-spacing:0.2em]">${escapeHtml(page.profile.name)}</p>
           <p class="mt-3 font-mincho text-sm tracking-[0.18em] text-mute">${escapeHtml(page.profile.theme)}</p>
         </div>
-        <nav class="flex flex-wrap gap-x-8 gap-y-3" aria-label="公式リンク">${links}</nav>
+        <nav class="flex flex-wrap items-center gap-x-8 gap-y-3" aria-label="公式リンク">${links}${reserveLink}</nav>
         <p class="font-display text-[11px] tracking-[0.18em] text-mute">© <span id="year">${escapeHtml(page.year)}</span> ${escapeHtml(page.profile.name)}</p>
       </div>
     </footer>`;
