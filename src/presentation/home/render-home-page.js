@@ -9,6 +9,7 @@ const NAV = [
   ["#film", "FILM", "Film"],
   ["#music", "MUSIC", "Music"],
   ["#band", "BAND", "Band"],
+  ["#contact", "CONTACT", "Contact"],
 ];
 
 const ART = {
@@ -57,7 +58,7 @@ function renderHeader(profile) {
           </svg>
           <span class="whitespace-nowrap font-brand text-[11px] font-semibold uppercase tracking-[0.16em] [word-spacing:0.18em] md:text-[13px] md:tracking-[0.24em]">${escapeHtml(profile.name)}</span>
         </a>
-        <nav class="hidden items-center gap-8 md:flex" aria-label="メイン">${links}</nav>
+        <nav class="hidden items-center gap-6 md:flex lg:gap-8" aria-label="メイン">${links}</nav>
         <button id="menu-btn" class="shrink-0 font-display text-[11px] tracking-[0.28em] md:hidden" type="button" aria-expanded="false" aria-controls="menu">MENU</button>
       </div>
     </header>`;
@@ -297,11 +298,39 @@ function renderBand(profile) {
       </section>`;
 }
 
+function renderContact(page) {
+  const contact = page.profile.contact;
+  if (!contact) return "";
+  const reservation = page.schedule.reservation;
+
+  return `<section id="contact" class="scroll-mt-20 py-24 md:py-32">
+        <div class="wrap">
+          <div class="mb-10 flex items-end justify-between" data-reveal>
+            <h2 class="font-display text-[12px] font-medium tracking-[0.42em]">CONTACT</h2>
+            <span class="font-display text-[11px] tracking-[0.28em] text-mute">06</span>
+          </div>
+          <div class="border-y border-white/15 py-10 md:py-14" data-reveal>
+            <p class="max-w-2xl text-sm leading-relaxed text-mute">ライブ出演のご依頼・取材・その他お問い合わせは、下記のメールアドレスまでご連絡ください。</p>
+            <a class="mt-6 inline-block break-all font-display text-[clamp(1.25rem,3.6vw,2.5rem)] font-light tracking-[0.06em] text-paper transition-colors hover:text-amber" href="${escapeHtml(contact.mailtoHref)}">${escapeHtml(contact.email)}</a>
+            <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a class="inline-flex items-center gap-2 border-b border-amber/70 pb-1 text-sm tracking-[0.14em] text-amber transition-colors hover:border-paper hover:text-paper" href="${escapeHtml(contact.mailtoHref)}">メールアプリで開く</a>
+              ${external(contact.gmailHref, "Gmailで開く", "inline-flex items-center gap-2 border-b border-paper/40 pb-1 text-sm tracking-[0.14em] text-paper transition-colors hover:border-amber hover:text-amber")}
+              ${reservation ? external(reservation.href, reservation.label, "inline-flex items-center gap-2 border-b border-paper/40 pb-1 text-sm tracking-[0.14em] text-mute transition-colors hover:border-amber hover:text-amber") : ""}
+            </div>
+          </div>
+        </div>
+      </section>`;
+}
+
 function renderFooter(page) {
+  const contact = page.profile.contact;
   const reservation = page.schedule.reservation;
   const links = page.profile.channels
     .map((channel) => external(channel.href, channel.label, "font-display text-[12px] tracking-[0.24em] hover:text-amber"))
     .join("\n");
+  const contactLink = contact
+    ? `<a class="font-display text-[12px] tracking-[0.24em] hover:text-amber" href="${escapeHtml(contact.mailtoHref)}">CONTACT</a>`
+    : "";
   const reserveLink = reservation
     ? external(
         reservation.href,
@@ -309,6 +338,7 @@ function renderFooter(page) {
         "border-b border-amber/60 pb-0.5 text-xs tracking-[0.14em] text-amber transition-colors hover:border-paper hover:text-paper",
       )
     : "";
+  const footerNav = [links, contactLink, reserveLink].filter(Boolean).join("\n");
 
   return `<footer class="border-t border-white/10 px-5 py-16 md:px-10">
       <div class="mx-auto flex w-full max-w-[1120px] flex-col gap-10">
@@ -316,7 +346,7 @@ function renderFooter(page) {
           <p class="font-brand text-[14px] font-semibold uppercase tracking-[0.28em] [word-spacing:0.2em]">${escapeHtml(page.profile.name)}</p>
           <p class="mt-3 font-mincho text-sm tracking-[0.18em] text-mute">${escapeHtml(page.profile.theme)}</p>
         </div>
-        <nav class="flex flex-wrap items-center gap-x-8 gap-y-3" aria-label="公式リンク">${links}${reserveLink}</nav>
+        <nav class="flex flex-wrap items-center gap-x-8 gap-y-3" aria-label="公式リンク">${footerNav}</nav>
         <p class="font-display text-[11px] tracking-[0.18em] text-mute">© <span id="year">${escapeHtml(page.year)}</span> ${escapeHtml(page.profile.name)}</p>
       </div>
     </footer>`;
@@ -336,6 +366,7 @@ export function renderHomePage(page) {
       ${renderFilm(page)}
       ${renderMusic(page)}
       ${renderBand(page.profile)}
+      ${renderContact(page)}
     </main>
     ${renderFooter(page)}
     <noscript>

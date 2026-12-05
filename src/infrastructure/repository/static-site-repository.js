@@ -1,4 +1,4 @@
-import { band, member, socialChannel } from "../../domain/band/band.js";
+import { band, contactChannel, member, socialChannel } from "../../domain/band/band.js";
 import { musicVideo } from "../../domain/film/music-video.js";
 import { liveSchedule, liveShow } from "../../domain/live/live-show.js";
 import { discography, release } from "../../domain/music/release.js";
@@ -24,6 +24,7 @@ const profile = band({
     socialChannel({ id: "youtube", label: "YOUTUBE", href: "https://www.youtube.com/@finderwillkarte_official" }),
     socialChannel({ id: "eggs", label: "EGGS", href: "https://eggs.mu/artist/karte_official" }),
   ],
+  contact: contactChannel("psychetokyo2017@gmail.com"),
   photos: {
     wide: {
       src: "./images/hero.jpg",

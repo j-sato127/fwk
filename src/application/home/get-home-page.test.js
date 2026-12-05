@@ -23,6 +23,14 @@ describe("トップページ", () => {
     });
   });
 
+  it("コンタクト用のメールアドレスとメールリンクを持つ", () => {
+    assert.deepEqual(page.profile.contact, {
+      email: "psychetokyo2017@gmail.com",
+      mailtoHref: "mailto:psychetokyo2017@gmail.com",
+      gmailHref: "https://mail.google.com/mail/?view=cm&fs=1&to=psychetokyo2017%40gmail.com",
+    });
+  });
+
   it("お知らせは日付順", () => {
     assert.deepEqual(
       page.news.map((item) => [item.date.value, item.category]),
