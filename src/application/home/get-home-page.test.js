@@ -31,6 +31,39 @@ describe("トップページ", () => {
     });
   });
 
+  it("公式チャンネルにTikTok @karteofficialを含む", () => {
+    assert.deepEqual(page.profile.channel("tiktok"), {
+      id: "tiktok",
+      label: "TIKTOK",
+      href: "https://www.tiktok.com/@karteofficial",
+    });
+  });
+
+  it("MOVIEはcosmosと花と傘の2本のMVを持つ", () => {
+    assert.deepEqual(
+      page.videos.map((v) => [v.slug, v.title, v.youtubeId]),
+      [
+        ["cosmos", "cosmos", "6O3J2_dpe9U"],
+        ["hana-to-kasa", "花と傘", "T32h-uxqZkg"],
+      ],
+    );
+  });
+
+  it("リリース済みの各シングル・EPはジャケ写・配信リンク・該当MVリンクを持つ", () => {
+    const bySlug = Object.fromEntries(page.catalog.releases.map((r) => [r.slug, r]));
+    for (const slug of ["gift", "hana", "musica", "cosmos", "arrow", "tokyo"]) {
+      assert.ok(bySlug[slug].artwork?.src.startsWith("./images/jacket-"), `${slug} has jacket artwork`);
+      assert.ok(!bySlug[slug].listenUrl?.includes("eggs.mu"), `${slug} does not link to eggs.mu`);
+    }
+    assert.equal(bySlug.arrow.listenUrl, "https://linkcloud.mu/34a19462");
+    assert.equal(bySlug.cosmos.listenUrl, "https://linkcloud.mu/84ec1401");
+    assert.equal(bySlug.gift.listenUrl, "https://linkcloud.mu/84ec1401");
+    assert.equal(bySlug.hana.listenUrl, "https://linkcloud.mu/84ec1401");
+    assert.equal(bySlug.musica.listenUrl, "https://linkcloud.mu/84ec1401");
+    assert.equal(bySlug.cosmos.mvUrl, "https://www.youtube.com/watch?v=6O3J2_dpe9U");
+    assert.equal(bySlug.hana.mvUrl, "https://www.youtube.com/watch?v=T32h-uxqZkg");
+  });
+
   it("お知らせは日付順", () => {
     assert.deepEqual(
       page.news.map((item) => [item.date.value, item.category]),

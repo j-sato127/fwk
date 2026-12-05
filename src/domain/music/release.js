@@ -1,6 +1,19 @@
 import { calendarDate } from "../shared/calendar-date.js";
 
-export function release({ slug, title, on, kind, edition = null, tracks = [], listenUrl = null, status = "released", announcement = null }) {
+export function release({
+  slug,
+  title,
+  on,
+  kind,
+  edition = null,
+  tracks = [],
+  artwork = null,
+  listenUrl = null,
+  listenLabel = "LISTEN",
+  mvUrl = null,
+  status = "released",
+  announcement = null,
+}) {
   const date = calendarDate(on);
   const kindLabel = edition ? `${edition} ${kind}` : kind;
 
@@ -11,7 +24,10 @@ export function release({ slug, title, on, kind, edition = null, tracks = [], li
     kind,
     edition,
     tracks: Object.freeze([...tracks]),
+    artwork: artwork ? Object.freeze({ ...artwork }) : null,
     listenUrl,
+    listenLabel,
+    mvUrl,
     status,
     announcement,
     isScheduled() {
