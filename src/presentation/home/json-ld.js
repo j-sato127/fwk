@@ -5,6 +5,7 @@ export function musicGroupJsonLd(profile) {
     name: profile.name,
     genre: [...profile.genres],
     foundingLocation: { "@type": "Place", name: profile.originJa },
+    ...(profile.contact ? { email: profile.contact.mailtoHref } : {}),
     sameAs: profile.channels.map((channel) => channel.href),
     member: profile.members.map((person) => ({
       "@type": "OrganizationRole",

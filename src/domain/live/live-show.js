@@ -25,11 +25,12 @@ export function liveShow({ id, on, titleLines, venue, newsTitle, facts = [], not
   });
 }
 
-export function liveSchedule(shows) {
+export function liveSchedule(shows, { reservation = null } = {}) {
   const ordered = Object.freeze([...shows].sort((a, b) => a.date.value.localeCompare(b.date.value)));
 
   return Object.freeze({
     shows: ordered,
+    reservation: reservation ? Object.freeze({ ...reservation }) : null,
     upcoming(today) {
       return ordered.filter((show) => !show.isPast(today));
     },

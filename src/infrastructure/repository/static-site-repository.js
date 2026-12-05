@@ -1,4 +1,4 @@
-import { band, member, socialChannel } from "../../domain/band/band.js";
+import { band, contactChannel, member, socialChannel } from "../../domain/band/band.js";
 import { musicVideo } from "../../domain/film/music-video.js";
 import { liveSchedule, liveShow } from "../../domain/live/live-show.js";
 import { discography, release } from "../../domain/music/release.js";
@@ -24,6 +24,7 @@ const profile = band({
     socialChannel({ id: "youtube", label: "YOUTUBE", href: "https://www.youtube.com/@finderwillkarte_official" }),
     socialChannel({ id: "eggs", label: "EGGS", href: "https://eggs.mu/artist/karte_official" }),
   ],
+  contact: contactChannel("psychetokyo2017@gmail.com"),
   photos: {
     wide: {
       src: "./images/hero.jpg",
@@ -48,28 +49,36 @@ const profile = band({
 
 const eggs = profile.channel("eggs");
 
-const schedule = liveSchedule([
-  liveShow({
-    id: "mugen-2026-12-21",
-    on: "2026-12-21",
-    titleLines: ["夢現-ムゲン- SHIBUYA10- -2026 FINAL-"],
-    venue: "渋谷eggman",
-    newsTitle: "夢現-ムゲン- SHIBUYA10- -2026 FINAL- / 渋谷eggman",
-    note: "開場・開演・チケットの最新は、公式SNSとEggsで確認できます。",
-    link: { href: eggs.href, label: "EGGSでライブ情報を見る" },
-  }),
-  liveShow({
-    id: "deepa-2026-12-29",
-    on: "2026-12-29",
-    titleLines: ["COUNT DOWN Deepa 2026-2027", "day1 ~ OKIYAMA 36th BIRTHDAY BASH!! ~"],
-    venue: "大塚Deepa",
-    newsTitle: "COUNT DOWN Deepa 2026-2027 day1 / 大塚Deepa",
-    dayMark: "DAY 1",
-    facts: ["OPEN 12:30 / START 13:00", "1日券 ADV ¥2,500 / DOOR ¥3,000（1 drink ¥700 別）"],
-    note: "イベントは12月31日まで。FINDER WILL KARTEの出演は day1（12月29日）です。料金・時刻は会場発表に準じます。",
-    link: { href: "https://www.otsukadeepa.jp/schedule/detail/49546", label: "会場サイトで見る" },
-  }),
-]);
+const reservation = {
+  href: "https://x.gd/twdo9",
+  label: "お取り置きはこちら",
+};
+
+const schedule = liveSchedule(
+  [
+    liveShow({
+      id: "mugen-2026-12-21",
+      on: "2026-12-21",
+      titleLines: ["夢現-ムゲン- SHIBUYA10- -2026 FINAL-"],
+      venue: "渋谷eggman",
+      newsTitle: "夢現-ムゲン- SHIBUYA10- -2026 FINAL- / 渋谷eggman",
+      note: "開場・開演・チケットの最新は、公式SNSとEggsで確認できます。",
+      link: { href: eggs.href, label: "EGGSでライブ情報を見る" },
+    }),
+    liveShow({
+      id: "deepa-2026-12-29",
+      on: "2026-12-29",
+      titleLines: ["COUNT DOWN Deepa 2026-2027", "day1 ~ OKIYAMA 36th BIRTHDAY BASH!! ~"],
+      venue: "大塚Deepa",
+      newsTitle: "COUNT DOWN Deepa 2026-2027 day1 / 大塚Deepa",
+      dayMark: "DAY 1",
+      facts: ["OPEN 12:30 / START 13:00", "1日券 ADV ¥2,500 / DOOR ¥3,000（1 drink ¥700 別）"],
+      note: "イベントは12月31日まで。FINDER WILL KARTEの出演は day1（12月29日）です。料金・時刻は会場発表に準じます。",
+      link: { href: "https://www.otsukadeepa.jp/schedule/detail/49546", label: "会場サイトで見る" },
+    }),
+  ],
+  { reservation },
+);
 
 const catalog = discography([
   release({ slug: "gift", title: "gift", on: "2021", kind: "SINGLE", listenUrl: eggs.href }),

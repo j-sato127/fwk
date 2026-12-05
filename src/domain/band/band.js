@@ -12,6 +12,15 @@ export function socialChannel({ id, label, href }) {
   return Object.freeze({ id, label, href });
 }
 
+export function contactChannel(email) {
+  const address = email.trim();
+  return Object.freeze({
+    email: address,
+    mailtoHref: `mailto:${address}`,
+    gmailHref: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(address)}`,
+  });
+}
+
 export function band({
   name,
   shortName,
@@ -23,6 +32,7 @@ export function band({
   genres,
   members,
   channels,
+  contact = null,
   photos,
 }) {
   const frozenMembers = Object.freeze([...members]);
@@ -39,6 +49,7 @@ export function band({
     genres: Object.freeze([...genres]),
     members: frozenMembers,
     channels: frozenChannels,
+    contact,
     photos,
     channel(id) {
       const found = frozenChannels.find((item) => item.id === id);
@@ -46,9 +57,6 @@ export function band({
         throw new Error(`未知のチャンネルです: ${id}`);
       }
       return found;
-    },
-    ticker(titles) {
-      return [theme, name, ...titles].join(" — ") + " —";
     },
   });
 }

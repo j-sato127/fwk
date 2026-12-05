@@ -1,4 +1,5 @@
 import { calendarDate, daysBetween } from "../../domain/shared/calendar-date.js";
+import { pickupNews } from "../../domain/news/news-feed.js";
 import { countdownText } from "./countdown-text.js";
 
 export function bindHomePage(document, today) {
@@ -87,6 +88,28 @@ export function bindHomePage(document, today) {
     next.row.dataset.next = "true";
     const countdown = document.querySelector("#countdown");
     if (countdown) countdown.textContent = countdownText(next.days);
+  }
+
+  const pickupLink = document.querySelector("#news-pickup");
+  if (pickupLink) {
+    const items = [...document.querySelectorAll("[data-news-item]")].map((el) => {
+      const time = el.querySelector("time");
+      return {
+        date: calendarDate(time.getAttribute("datetime")),
+        category: el.querySelector("[data-news-category]").textContent,
+        title: el.querySelector("[data-news-title]").textContent,
+        href: el.getAttribute("href"),
+      };
+    });
+    const picked = pickupNews(items, todayDate);
+    if (picked) {
+      pickupLink.setAttribute("href", picked.href);
+      const dateEl = pickupLink.querySelector("[data-pickup-date]");
+      dateEl.setAttribute("datetime", picked.date.value);
+      dateEl.textContent = picked.date.label;
+      pickupLink.querySelector("[data-pickup-category]").textContent = picked.category;
+      pickupLink.querySelector("[data-pickup-title]").textContent = picked.title;
+    }
   }
 
   document.querySelectorAll(".live-row").forEach((row) => {
