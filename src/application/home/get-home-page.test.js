@@ -94,7 +94,7 @@ describe("トップページ", () => {
     });
     assert.equal(afterLives.pickup.date.value, "2027-03");
     assert.equal(afterLives.pickup.category, "RELEASE");
-    assert.equal(afterLives.pickup.href, "#film");
+    assert.equal(afterLives.pickup.href, "#release");
 
     const afterAll = getHomePage({
       repository: staticSiteRepository,

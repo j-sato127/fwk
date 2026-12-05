@@ -264,7 +264,8 @@ body::after {
   scroll-padding-left: max(1.25rem, calc((100% - 1120px) / 2));
   scrollbar-width: none;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
 .bleed-scroll::-webkit-scrollbar {
@@ -300,16 +301,16 @@ body::after {
     url("../../../images/portrait.jpg") center 20% / cover;
 }
 
-.movie-tab {
+.scroll-tab {
   border-color: transparent;
   color: var(--color-mute);
 }
 
-.movie-tab:hover {
+.scroll-tab:hover {
   color: var(--color-paper);
 }
 
-.movie-tab[aria-pressed="true"] {
+.scroll-tab[aria-pressed="true"] {
   border-color: var(--color-amber);
   color: var(--color-amber);
 }

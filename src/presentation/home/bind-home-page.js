@@ -50,7 +50,7 @@ export function bindHomePage(document, today) {
         else link.removeAttribute("aria-current");
       });
     },
-    { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] },
+    { rootMargin: "-30% 0px -55% 0px", threshold: 0 },
   );
   sections.forEach((section) => spy.observe(section));
 
@@ -161,57 +161,87 @@ export function bindHomePage(document, today) {
     );
   }
 
-  const movieScroller = document.querySelector("#movie-scroll");
-  enableDragScroll(movieScroller);
-  enableDragScroll(document.querySelector("#music-scroll"));
+  function bindCarouselTabs(scroller, tabs, cards, getTabKey, getCardKey) {
+    if (!scroller || !tabs.length || !cards.length) return;
+    let manualSync = true;
 
-  const movieTabs = [...document.querySelectorAll("[data-movie-tab]")];
-  const movieCards = [...document.querySelectorAll("[data-video-card]")];
-  if (movieScroller && movieTabs.length && movieCards.length) {
-    function setActiveTab(slug) {
-      movieTabs.forEach((tab) => {
-        tab.setAttribute("aria-pressed", String(tab.dataset.movieTab === slug));
+    function setActiveTab(key) {
+      tabs.forEach((tab) => {
+        tab.setAttribute("aria-pressed", String(getTabKey(tab) === key));
       });
     }
 
-    movieTabs.forEach((tab) => {
+    const resumeSync = () => {
+      manualSync = true;
+    };
+    scroller.addEventListener("pointerdown", resumeSync, { passive: true });
+    scroller.addEventListener("wheel", resumeSync, { passive: true });
+    scroller.addEventListener("touchstart", resumeSync, { passive: true });
+
+    tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        const target = movieCards.find((card) => card.dataset.videoCard === tab.dataset.movieTab);
+        const key = getTabKey(tab);
+        const target = cards.find((card) => getCardKey(card) === key);
         if (!target) return;
-        const padLeft = parseFloat(getComputedStyle(movieScroller).paddingLeft) || 0;
-        movieScroller.scrollTo({ left: Math.max(0, target.offsetLeft - padLeft), behavior: "smooth" });
-        setActiveTab(tab.dataset.movieTab);
+        manualSync = false;
+        const padLeft = parseFloat(getComputedStyle(scroller).paddingLeft) || 0;
+        scroller.scrollTo({ left: Math.max(0, target.offsetLeft - padLeft), behavior: "smooth" });
+        setActiveTab(key);
       });
     });
 
-    movieScroller.addEventListener(
+    scroller.addEventListener(
       "scroll",
       () => {
-        const maxScroll = movieScroller.scrollWidth - movieScroller.clientWidth;
-        if (maxScroll > 0 && movieScroller.scrollLeft >= maxScroll - 2) {
-          setActiveTab(movieCards[movieCards.length - 1].dataset.videoCard);
+        if (!manualSync) return;
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        if (maxScroll > 0 && scroller.scrollLeft >= maxScroll - 2) {
+          setActiveTab(getCardKey(cards[cards.length - 1]));
           return;
         }
-        if (movieScroller.scrollLeft <= 2) {
-          setActiveTab(movieCards[0].dataset.videoCard);
+        if (scroller.scrollLeft <= 2) {
+          setActiveTab(getCardKey(cards[0]));
           return;
         }
-        const center = movieScroller.scrollLeft + movieScroller.clientWidth / 2;
-        let closest = movieCards[0];
+        const padLeft = parseFloat(getComputedStyle(scroller).paddingLeft) || 0;
+        const useCenter = cards.length <= 2;
+        const anchor = useCenter ? scroller.scrollLeft + scroller.clientWidth / 2 : scroller.scrollLeft + padLeft;
+        let closest = cards[0];
         let minDist = Infinity;
-        movieCards.forEach((card) => {
-          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-          const dist = Math.abs(cardCenter - center);
+        cards.forEach((card) => {
+          const ref = useCenter ? card.offsetLeft + card.offsetWidth / 2 : card.offsetLeft;
+          const dist = Math.abs(ref - anchor);
           if (dist < minDist) {
             minDist = dist;
             closest = card;
           }
         });
-        if (closest) setActiveTab(closest.dataset.videoCard);
+        if (closest) setActiveTab(getCardKey(closest));
       },
       { passive: true },
     );
   }
+
+  const movieScroller = document.querySelector("#movie-scroll");
+  const musicScroller = document.querySelector("#music-scroll");
+  enableDragScroll(movieScroller);
+  enableDragScroll(musicScroller);
+
+  bindCarouselTabs(
+    movieScroller,
+    [...document.querySelectorAll("[data-movie-tab]")],
+    [...document.querySelectorAll("[data-video-card]")],
+    (tab) => tab.dataset.movieTab,
+    (card) => card.dataset.videoCard,
+  );
+
+  bindCarouselTabs(
+    musicScroller,
+    [...document.querySelectorAll("[data-music-tab]")],
+    [...document.querySelectorAll("[data-release-card]")],
+    (tab) => tab.dataset.musicTab,
+    (card) => card.dataset.releaseCard,
+  );
 
   document.querySelectorAll("[data-play-video]").forEach((play) => {
     play.addEventListener("click", () => {

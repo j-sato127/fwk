@@ -10,7 +10,7 @@ export function newsFeed({ schedule, catalog }) {
   const releases = catalog.scheduled().map((item) => ({
     date: item.date,
     category: "RELEASE",
-    href: "#film",
+    href: "#release",
     title: `${item.edition} ${item.kind}『${item.title}』リリース予定`,
   }));
 
