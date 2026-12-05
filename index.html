@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FINDER WILL KARTE</title>
+    <meta
+      name="description"
+      content="FINDER WILL KARTE オフィシャルサイト。「出来損ないの心旅記録」をテーマに活動する、渋谷発のオルタナティブ／ギターロックバンド。"
+    />
+    <meta name="theme-color" content="#080706" />
+    <meta property="og:title" content="FINDER WILL KARTE" />
+    <meta
+      property="og:description"
+      content="「出来損ないの心旅記録」をテーマに活動する、渋谷発のオルタナティブ／ギターロックバンド。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./images/hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="./images/hero.jpg" media="(min-width: 768px)" />
+    <link rel="preload" as="image" href="./images/portrait.jpg" media="(max-width: 767px)" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MusicGroup",
+        "name": "FINDER WILL KARTE",
+        "genre": ["Alternative Rock", "Guitar Rock"],
+        "foundingLocation": {
+          "@type": "Place",
+          "name": "渋谷"
+        },
+        "sameAs": [
+          "https://x.com/karte_official",
+          "https://www.instagram.com/karte_official/",
+          "https://www.youtube.com/@finderwillkarte_official",
+          "https://eggs.mu/artist/karte_official"
+        ],
+        "member": [
+          { "@type": "OrganizationRole", "roleName": "Vo/Gt", "member": { "@type": "Person", "name": "早坂 知" } },
+          { "@type": "OrganizationRole", "roleName": "Gt", "member": { "@type": "Person", "name": "村田 光優" } },
+          { "@type": "OrganizationRole", "roleName": "Ba", "member": { "@type": "Person", "name": "東郷 優太" } },
+          { "@type": "OrganizationRole", "roleName": "Dr", "member": { "@type": "Person", "name": "さとじゅん" } }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-ink text-paper antialiased">
+    <a class="skip font-gothic text-sm" href="#news">本文へスキップ</a>
+    <div id="progress" aria-hidden="true"></div>
+
+    <div class="loader" aria-hidden="true">
+      <div class="flex flex-col items-center gap-6">
+        <svg class="loader-ecg h-10 w-56" viewBox="0 0 280 64" aria-hidden="true">
+          <path d="M0 36H92l12 0 8-8 10 16 12-38 14 52 12-28 12 6H280" />
+        </svg>
+        <p class="loader-name font-display text-[clamp(0.78rem,3.1vw,1.2rem)] font-light uppercase tracking-[0.28em] text-paper">
+          FINDER WILL KARTE
+        </p>
+      </div>
+    </div>
+
+    <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-transparent">
+      <div class="flex h-16 items-center justify-between px-5 md:px-10">
+        <a href="#top" class="flex items-center gap-3 text-paper">
+          <svg class="h-4 w-12" viewBox="0 0 280 64" aria-hidden="true">
+            <path
+              d="M0 36H92l12 0 8-8 10 16 12-38 14 52 12-28 12 6H280"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="font-display text-[11px] font-medium tracking-[0.32em]">FWK</span>
+        </a>
+        <nav class="hidden items-center gap-8 md:flex" aria-label="メイン">
+          <a class="nav-link font-display text-[11px] tracking-[0.28em]" data-nav href="#news">NEWS</a>
+          <a class="nav-link font-display text-[11px] tracking-[0.28em]" data-nav href="#live">LIVE</a>
+          <a class="nav-link font-display text-[11px] tracking-[0.28em]" data-nav href="#film">FILM</a>
+          <a class="nav-link font-display text-[11px] tracking-[0.28em]" data-nav href="#music">MUSIC</a>
+          <a class="nav-link font-display text-[11px] tracking-[0.28em]" data-nav href="#band">BAND</a>
+        </nav>
+        <button
+          id="menu-btn"
+          class="font-display text-[11px] tracking-[0.28em] md:hidden"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          MENU
+        </button>
+      </div>
+    </header>
+
+    <div
+      id="menu"
+      class="fixed inset-x-0 bottom-0 top-16 z-40 bg-ink px-8 pt-16"
+      hidden
+    >
+      <nav class="flex flex-col gap-6" aria-label="モバイル">
+        <a class="font-mincho text-4xl" href="#news">News</a>
+        <a class="font-mincho text-4xl" href="#live">Live</a>
+        <a class="font-mincho text-4xl" href="#film">Film</a>
+        <a class="font-mincho text-4xl" href="#music">Music</a>
+        <a class="font-mincho text-4xl" href="#band">Band</a>
+      </nav>
+    </div>
+
+    <main id="top">
+      <section class="md:flex md:min-h-[100svh] md:flex-col">
+        <div class="hero-frame relative overflow-hidden">
+          <img
+            class="hero-photo aspect-square w-full object-cover md:hidden"
+            src="./images/portrait.jpg"
+            width="600"
+            height="600"
+            alt="格子窓とレンガ壁の前に立つFINDER WILL KARTE"
+          />
+          <img
+            class="hero-photo hidden h-full w-full object-cover object-[center_22%] md:block"
+            src="./images/hero.jpg"
+            width="2358"
+            height="900"
+            alt="格子窓とレンガ壁の前に立つFINDER WILL KARTE"
+          />
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/70 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-ink"></div>
+        </div>
+
+        <div class="flex flex-1 flex-col items-center justify-center px-5 py-14 text-center md:py-10">
+          <svg class="hero-ecg mb-6 h-8 w-44 md:w-56" viewBox="0 0 280 64" aria-hidden="true">
+            <path d="M0 36H92l12 0 8-8 10 16 12-38 14 52 12-28 12 6H280" />
+          </svg>
+          <h1
+            class="max-w-full font-display text-[clamp(1.35rem,6.5vw,4.6rem)] font-light uppercase leading-none tracking-[0.06em] text-paper md:tracking-[0.26em] md:pl-[0.26em]"
+          >
+            FINDER WILL KARTE
+          </h1>
+          <p class="mt-5 font-mincho text-base tracking-[0.16em] text-paper md:mt-6 md:text-2xl">出来損ないの心旅記録</p>
+          <p class="mt-4 font-display text-[10px] tracking-[0.22em] text-mute md:text-[11px] md:tracking-[0.36em]">
+            SHIBUYA · ALTERNATIVE / GUITAR ROCK
+          </p>
+        </div>
+      </section>
+
+      <div class="ticker overflow-hidden border-y border-white/10 py-4" aria-hidden="true">
+        <div class="ticker-track">
+          <p class="px-6 font-mincho text-sm tracking-[0.28em] text-mute">
+            出来損ないの心旅記録 — FINDER WILL KARTE — gift — 花と傘 — musica — cosmos — arrow — 東京 — STILL FILM —
+          </p>
+          <p class="px-6 font-mincho text-sm tracking-[0.28em] text-mute">
+            出来損ないの心旅記録 — FINDER WILL KARTE — gift — 花と傘 — musica — cosmos — arrow — 東京 — STILL FILM —
+          </p>
+        </div>
+      </div>
+
+      <section id="news" class="scroll-mt-20 py-24 md:py-32">
+        <div class="wrap">
+          <div class="mb-10 flex items-end justify-between" data-reveal>
+            <h2 class="font-display text-[12px] font-medium tracking-[0.42em]">NEWS</h2>
+            <span class="font-display text-[11px] tracking-[0.28em] text-mute">01</span>
+          </div>
+          <ul class="border-t border-white/15">
+            <li data-reveal>
+              <a class="group grid gap-2 border-b border-white/15 py-6 transition-colors hover:text-amber md:grid-cols-[8.5rem_5.5rem_1fr_auto] md:items-center md:gap-6" href="#live">
+                <time class="font-display text-sm tracking-[0.14em] text-mute" datetime="2026-12-21">2026.12.21</time>
+                <span class="font-display text-[11px] tracking-[0.28em]">LIVE</span>
+                <span class="font-mincho text-lg leading-snug md:text-xl">夢現-ムゲン- SHIBUYA10- -2026 FINAL- / 渋谷eggman</span>
+                <span class="hidden font-display text-sm transition-transform group-hover:translate-x-1 md:inline" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li data-reveal style="transition-delay: 80ms">
+              <a class="group grid gap-2 border-b border-white/15 py-6 transition-colors hover:text-amber md:grid-cols-[8.5rem_5.5rem_1fr_auto] md:items-center md:gap-6" href="#live">
+                <time class="font-display text-sm tracking-[0.14em] text-mute" datetime="2026-12-29">2026.12.29</time>
+                <span class="font-display text-[11px] tracking-[0.28em]">LIVE</span>
+                <span class="font-mincho text-lg leading-snug md:text-xl">COUNT DOWN Deepa 2026-2027 day1 / 大塚Deepa</span>
+                <span class="hidden font-display text-sm transition-transform group-hover:translate-x-1 md:inline" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li data-reveal style="transition-delay: 160ms">
+              <a class="group grid gap-2 border-b border-white/15 py-6 transition-colors hover:text-amber md:grid-cols-[8.5rem_5.5rem_1fr_auto] md:items-center md:gap-6" href="#film">
+                <time class="font-display text-sm tracking-[0.14em] text-mute" datetime="2027-03">2027.03</time>
+                <span class="font-display text-[11px] tracking-[0.28em]">RELEASE</span>
+                <span class="font-mincho text-lg leading-snug md:text-xl">2nd EP『STILL FILM』リリース予定</span>
+                <span class="hidden font-display text-sm transition-transform group-hover:translate-x-1 md:inline" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="live" class="scroll-mt-20 border-t border-white/10 py-24 md:py-32">
+        <div class="wrap">
+          <div class="mb-10 flex flex-wrap items-end justify-between gap-4" data-reveal>
+            <h2 class="font-display text-[12px] font-medium tracking-[0.42em]">LIVE <span class="ml-3 text-mute">02</span></h2>
+            <p id="countdown" class="font-mincho text-base text-amber md:text-lg"></p>
+          </div>
+
+          <article class="live-row border-t border-white/15 py-10 md:py-14" data-show="2026-12-21" data-reveal>
+            <div class="grid items-end gap-6 md:grid-cols-12">
+              <div class="md:col-span-4">
+                <p class="font-display text-[11px] tracking-[0.32em] text-amber"><span class="next-flag">NEXT · </span>MON / 月</p>
+                <p class="font-mincho text-[clamp(4.5rem,10vw,7.5rem)] leading-none">21</p>
+                <p class="mt-2 font-display text-sm tracking-[0.22em] text-mute">2026.12</p>
+              </div>
+              <div class="md:col-span-8">
+                <h3 class="font-mincho text-2xl leading-snug md:text-4xl">夢現-ムゲン- SHIBUYA10- -2026 FINAL-</h3>
+                <p class="mt-4 font-gothic text-base text-paper">渋谷eggman</p>
+                <p class="mt-3 max-w-xl text-sm leading-relaxed text-mute">
+                  開場・開演・チケットの最新は、公式SNSとEggsで確認できます。
+                </p>
+                <a
+                  class="mt-6 inline-flex items-center gap-3 border-b border-paper/40 pb-1 font-display text-[11px] tracking-[0.28em] hover:border-amber hover:text-amber"
+                  href="https://eggs.mu/artist/karte_official"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  EGGSでライブ情報を見る
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="live-row border-t border-b border-white/15 py-10 md:py-14" data-show="2026-12-29" data-reveal>
+            <div class="grid items-end gap-6 md:grid-cols-12">
+              <div class="md:col-span-4">
+                <p class="font-display text-[11px] tracking-[0.32em] text-amber"><span class="next-flag">NEXT · </span>TUE / 火</p>
+                <p class="font-mincho text-[clamp(4.5rem,10vw,7.5rem)] leading-none">29</p>
+                <p class="mt-2 font-display text-sm tracking-[0.22em] text-mute">2026.12 · DAY 1</p>
+              </div>
+              <div class="md:col-span-8">
+                <h3 class="font-mincho text-2xl leading-snug md:text-4xl">
+                  COUNT DOWN Deepa 2026-2027<br />day1 ~ OKIYAMA 36th BIRTHDAY BASH!! ~
+                </h3>
+                <p class="mt-4 font-gothic text-base">大塚Deepa</p>
+                <p class="mt-3 text-sm leading-relaxed text-mute">
+                  OPEN 12:30 / START 13:00<br />
+                  1日券 ADV ¥2,500 / DOOR ¥3,000（1 drink ¥700 別）
+                </p>
+                <p class="mt-3 max-w-xl text-sm leading-relaxed text-mute">
+                  イベントは12月31日まで。FINDER WILL KARTEの出演は day1（12月29日）です。料金・時刻は会場発表に準じます。
+                </p>
+                <a
+                  class="mt-6 inline-flex items-center gap-3 border-b border-paper/40 pb-1 font-display text-[11px] tracking-[0.28em] hover:border-amber hover:text-amber"
+                  href="https://www.otsukadeepa.jp/schedule/detail/49546"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  会場サイトで見る
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="film" class="scroll-mt-20 border-t border-white/10 py-24 md:py-32">
+        <div class="wrap">
+          <div class="mb-8 flex items-end justify-between" data-reveal>
+            <h2 class="font-display text-[12px] font-medium tracking-[0.42em]">FILM</h2>
+            <span class="font-display text-[11px] tracking-[0.28em] text-mute">03</span>
+          </div>
+          <div class="sprocket" data-reveal aria-hidden="true"></div>
+          <div class="grid items-end gap-8 border-b border-white/10 py-10 md:grid-cols-12 md:py-14" data-reveal>
+            <h3 class="font-display text-[clamp(3.4rem,11vw,8.2rem)] font-light leading-[0.86] tracking-[0.08em] md:col-span-7">
+              STILL<br />FILM
+            </h3>
+            <div class="md:col-span-5 md:pb-3">
+              <p class="font-mincho text-2xl">2nd EP</p>
+              <p class="mt-3 font-display text-sm tracking-[0.34em] text-amber">2027.03</p>
+              <p class="mt-5 max-w-sm text-sm leading-relaxed text-mute">
+                2027年3月リリース予定。収録曲とジャケットの続報は、公式SNSでお知らせします。
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-14" data-reveal>
+            <div class="mb-5 flex items-baseline justify-between gap-4">
+              <p class="font-display text-[11px] tracking-[0.32em] text-mute">MOVIE</p>
+              <p class="font-mincho text-sm">cosmos</p>
+            </div>
+            <div id="cosmos-player" class="relative aspect-video overflow-hidden bg-black">
+              <button id="play-cosmos" class="group absolute inset-0" type="button">
+                <img
+                  class="absolute inset-0 h-full w-full object-cover"
+                  src="./images/cosmos.jpg"
+                  width="1280"
+                  height="720"
+                  alt=""
+                />
+                <span class="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/25"></span>
+                <span class="relative mx-auto grid h-20 w-20 place-items-center rounded-full border border-paper/80 bg-ink/50 backdrop-blur-sm">
+                  <svg class="ml-1 h-7 w-7" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 5.5v13l12-6.5-12-6.5Z" fill="#f3ecdf" />
+                  </svg>
+                </span>
+                <span class="sr-only">「cosmos」のミュージックビデオを再生</span>
+              </button>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-mute">
+              <p>Music Video · 2023.04.22</p>
+              <a
+                class="border-b border-white/30 pb-0.5 font-display text-[11px] tracking-[0.24em] hover:border-amber hover:text-amber"
+                href="https://www.youtube.com/watch?v=6O3J2_dpe9U"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                YOUTUBEで見る ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="music" class="scroll-mt-20 border-t border-white/10 py-24 md:py-32">
+        <div class="wrap" data-reveal>
+          <div class="mb-4 flex items-end justify-between">
+            <h2 class="font-display text-[12px] font-medium tracking-[0.42em]">MUSIC</h2>
+            <span class="font-display text-[11px] tracking-[0.28em] text-mute">04</span>
+          </div>
+          <p class="max-w-xl text-sm leading-relaxed text-mute">配信シングルとEP。試聴はEggsから。</p>
+          <p class="mt-3 font-display text-[10px] tracking-[0.32em] text-mute">SCROLL / DRAG</p>
+        </div>
+
+        <div id="music-scroll" class="bleed-scroll mt-8" tabindex="0" aria-label="リリース一覧。横にスクロールできます。">
+          <article class="release-card w-[78vw] max-w-[280px] shrink-0 border border-white/15 bg-ink">
+            <div class="art art-gift"></div>
+            <div class="p-5">
+              <p class="font-display text-[11px] tracking-[0.28em] text-mute">2021 · SINGLE</p>
+              <h3 class="mt-4 font-mincho text-3xl">gift</h3>
+              <a class="mt-6 inline-block font-display text-[11px] tracking-[0.22em] text-amber" href="https://eggs.mu/artist/karte_official" target="_blank" rel="noopener noreferrer">EGGS ↗</a>
+            </div>
+          </article>
+          <article class="release-card w-[78vw] max-w-[280px] shrink-0 border border-white/15 bg-ink">
+            <div class="art art-hana"></div>
+            <div class="p-5">
+              <p class="font-display text-[11px] tracking-[0.28em] text-mute">2022 · SINGLE</p>
+              <h3 class="mt-4 font-mincho text-3xl">花と傘</h3>
+              <a class="mt-6 inline-block font-display text-[11px] tracking-[0.22em] text-amber" href="https://eggs.mu/artist/karte_official" target="_blank" rel="noopener noreferrer">EGGS ↗</a>
+            </div>
+          </article>
+          <article class="release-card w-[78vw] max-w-[280px] shrink-0 border border-white/15 bg-ink">
+            <div class="art art-musica"></div>
+            <div class="p-5">
+              <p class="font-display text-[11px] tracking-[0.28em] text-mute">2022 · SINGLE</p>
+              <h3 class="mt-4 font-mincho text-3xl">musica</h3>
+              <a class="mt-6 inline-block font-display text-[11px] tracking-[0.22em] text-amber" href="https://eggs.mu/artist/karte_official" target="_blank" rel="noopener noreferrer">EGGS ↗</a>
+            </div>
+          </article>
+          <article class="release-card w-[78vw] max-w-[280px] shrink-0 border border-white/15 bg-ink">
+            <div class="art art-cosmos"></div>
+            <div class="p-5">
+              <p class="font-display text-[11px] tracking-[0.28em] text-mute">2023 · 1st EP</p>
+              <h3 class="mt-4 font-mincho text-3xl">cosmos</h3>
+              <p class="mt-3 text-xs leading-relaxed text-mute">gift / cosmos / musica / 花と傘</p>
+              <a class="mt-6 inline-block font-display text-[11px] tracking-[0.22em] text-amber" href="https://eggs.mu/artist/karte_official" target="_blank" rel="noopener noreferrer">EGGS ↗</a>
+            </div>
+          </article>
+          <article class="release-card w-[78vw] max-w-[280px] shrink-0 border border-white/15 bg-ink">
+            <div class="art art-arrow"></div>
+            <div class="p-5">
+              <p class="font-display text-[11px] tracking-[0.28em] text-mute">2024 · SINGLE</p>
+              <h3 class="mt-4 font-mincho text-3xl">arrow</h3>
+              <a class="mt-6 inline-block font-display text-[11px] tracking-[0.22em] text-amber" href="https://eggs.mu/artist/karte_official" target="_blank" rel="noopener noreferrer">EGGS ↗</a>
+            </div>
+          </article>
+          <article class="release-card w-[78vw] max-w-[280px] shrink-0 border border-white/15 bg-ink">
+            <div class="art art-tokyo"></div>
+            <div class="p-5">
+              <p class="font-display text-[11px] tracking-[0.28em] text-mute">2025 · SINGLE</p>
+              <h3 class="mt-4 font-mincho text-3xl">東京</h3>
+              <a class="mt-6 inline-block font-display text-[11px] tracking-[0.22em] text-amber" href="https://eggs.mu/artist/karte_official" target="_blank" rel="noopener noreferrer">EGGS ↗</a>
+            </div>
+          </article>
+          <article class="release-card w-[78vw] max-w-[280px] shrink-0 border border-dashed border-amber/50 bg-ink">
+            <div class="art art-still"></div>
+            <div class="p-5">
+              <p class="font-display text-[11px] tracking-[0.28em] text-amber">2027.03 · 2nd EP</p>
+              <h3 class="mt-4 font-mincho text-3xl">STILL FILM</h3>
+              <p class="mt-3 text-xs leading-relaxed text-mute">リリース予定</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="band" class="scroll-mt-20 bg-sheet py-24 text-[#1c1612] md:py-32">
+        <div class="wrap">
+          <div class="mb-12 flex items-end justify-between text-inksoft" data-reveal>
+            <h2 class="font-display text-[12px] font-medium tracking-[0.42em]">BAND</h2>
+            <span class="font-display text-[11px] tracking-[0.28em]">05</span>
+          </div>
+          <div class="grid items-start gap-12 border-l-[3px] border-brick pl-5 md:grid-cols-12 md:gap-16 md:pl-10">
+            <figure class="md:col-span-5" data-reveal>
+              <img
+                class="aspect-square w-full object-cover"
+                src="./images/portrait.jpg"
+                width="600"
+                height="600"
+                alt="FINDER WILL KARTEのポートレート"
+                loading="lazy"
+              />
+              <figcaption class="mt-3 font-display text-[10px] tracking-[0.32em] text-inksoft">SHIBUYA</figcaption>
+            </figure>
+            <div class="md:col-span-7" data-reveal style="transition-delay: 80ms">
+              <p class="font-mincho text-2xl leading-relaxed md:text-[2rem] md:leading-relaxed">
+                「出来損ないの心旅記録」をテーマに活動する、渋谷発のオルタナティブ／<span class="whitespace-nowrap">ギターロック</span>バンド。
+              </p>
+              <ol class="mt-12">
+                <li class="grid grid-cols-[2.5rem_5.5rem_1fr] items-baseline gap-3 border-t border-[#1c1612]/15 py-5">
+                  <span class="font-display text-xs tracking-[0.18em] text-inksoft">01</span>
+                  <span class="font-display text-[11px] tracking-[0.18em]">Vo / Gt</span>
+                  <span class="font-mincho text-2xl">早坂 知</span>
+                </li>
+                <li class="grid grid-cols-[2.5rem_5.5rem_1fr] items-baseline gap-3 border-t border-[#1c1612]/15 py-5">
+                  <span class="font-display text-xs tracking-[0.18em] text-inksoft">02</span>
+                  <span class="font-display text-[11px] tracking-[0.18em]">Gt</span>
+                  <span class="font-mincho text-2xl">村田 光優</span>
+                </li>
+                <li class="grid grid-cols-[2.5rem_5.5rem_1fr] items-baseline gap-3 border-t border-[#1c1612]/15 py-5">
+                  <span class="font-display text-xs tracking-[0.18em] text-inksoft">03</span>
+                  <span class="font-display text-[11px] tracking-[0.18em]">Ba</span>
+                  <span class="font-mincho text-2xl">東郷 優太</span>
+                </li>
+                <li class="grid grid-cols-[2.5rem_5.5rem_1fr] items-baseline gap-3 border-y border-[#1c1612]/15 py-5">
+                  <span class="font-display text-xs tracking-[0.18em] text-inksoft">04</span>
+                  <span class="font-display text-[11px] tracking-[0.18em]">Dr</span>
+                  <span class="font-mincho text-2xl">さとじゅん</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 px-5 py-16 md:px-10">
+      <div class="mx-auto flex w-full max-w-[1120px] flex-col gap-10">
+        <div>
+          <p class="font-display text-[12px] tracking-[0.42em]">FINDER WILL KARTE</p>
+          <p class="mt-3 font-mincho text-sm tracking-[0.18em] text-mute">出来損ないの心旅記録</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-8 gap-y-3" aria-label="公式リンク">
+          <a class="font-display text-[12px] tracking-[0.24em] hover:text-amber" href="https://x.com/karte_official" target="_blank" rel="noopener noreferrer">X ↗</a>
+          <a class="font-display text-[12px] tracking-[0.24em] hover:text-amber" href="https://www.instagram.com/karte_official/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+          <a class="font-display text-[12px] tracking-[0.24em] hover:text-amber" href="https://www.youtube.com/@finderwillkarte_official" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
+          <a class="font-display text-[12px] tracking-[0.24em] hover:text-amber" href="https://eggs.mu/artist/karte_official" target="_blank" rel="noopener noreferrer">EGGS ↗</a>
+        </nav>
+        <p class="font-display text-[11px] tracking-[0.18em] text-mute">© <span id="year">2026</span> FINDER WILL KARTE</p>
+      </div>
+    </footer>
+
+    <noscript>
+      <style>
+        [data-reveal] { opacity: 1 !important; transform: none !important; }
+        .loader { display: none !important; }
+      </style>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
